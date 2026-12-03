@@ -1,0 +1,10 @@
+# installed by "npm install"; never commit
+node_modules/
+# local database created on first run
+data/
+# secrets
+.env
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,17 @@
+{
+  "name": "pantry-pilot",
+  "version": "1.0.0",
+  "description": "Pantry Pilot: a recipe engine that matches the ingredients you have to your dietary goals.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "matcher": "java java-matcher/Matcher.java",
+    "art": "node scripts/make-dish-art.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.0.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1"
+  }
+}

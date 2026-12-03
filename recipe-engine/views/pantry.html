@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My pantry | Pantry Pilot</title>
+<meta name="description" content="Add, edit, and remove the ingredients you have.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="pantry">
+<header id="site-header"></header>
+<main>
+
+<section class="page-head wrap">
+  <h1>My pantry board</h1>
+  <p>Everything you have on hand. Add, change, or remove items, then check Recipes.</p>
+  <div id="page-message" class="message" aria-live="polite"></div>
+</section>
+
+<div class="wrap board-layout">
+  <div class="sticky-col">
+    <section class="panel" aria-labelledby="add-title">
+      <h2 id="add-title" style="font-size:1.3rem">Add an ingredient</h2>
+      <form id="add-form" autocomplete="off">
+        <div class="field suggest">
+          <label for="add-name">Name</label>
+          <input id="add-name" name="name" type="text" required maxlength="60" role="combobox" aria-expanded="false" aria-controls="suggest-list" aria-autocomplete="list" placeholder="Start typing, e.g. chick">
+          <ul id="suggest-list" role="listbox" hidden></ul>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="add-category">Category</label>
+            <select id="add-category" name="category"><option>Proteins</option><option>Produce</option><option>Dairy</option><option>Pantry</option><option>Spices</option></select></div>
+          <div class="field"><label for="add-qty">Quantity</label><input id="add-qty" name="quantity" type="number" min="0.01" step="any" value="1" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="add-unit">Unit</label><input id="add-unit" name="unit" type="text" maxlength="20" placeholder="g, cups, cans"></div>
+          <div class="field"><label for="add-exp">Expires on</label><input id="add-exp" name="expires_on" type="date"></div>
+        </div>
+        <div class="field"><label for="add-notes">Notes</label><input id="add-notes" name="notes" type="text" maxlength="200" placeholder="Optional"></div>
+        <button class="btn" type="submit">Add to board</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="photo-title">
+      <h2 id="photo-title" style="font-size:1.3rem">Add from a photo</h2>
+      <p class="note">Snap your fridge, shelf, or counter. AI finds the ingredients and you choose what to keep before anything is added.</p>
+      <div class="field"><label for="photo">Photo</label><input id="photo" type="file" accept="image/*"></div>
+      <img id="photo-preview" alt="Preview of your photo" hidden>
+      <div id="photo-message" class="message" aria-live="polite"></div>
+      <button class="btn" id="photo-go" type="button" disabled>Find ingredients</button>
+      <div id="photo-results" hidden style="margin-top:1rem">
+        <p class="note">Tap to deselect anything that is wrong, then add the rest.</p>
+        <div class="chips" id="photo-chips"></div>
+        <button class="btn light" id="photo-add" type="button">Add to my board</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="cat-title">
+      <h2 id="cat-title" style="font-size:1.3rem">Or tap to add</h2>
+      <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Categories"></div>
+      <p class="note" id="cat-note"></p>
+      <div class="chips" id="cat-chips" style="margin-bottom:0"></div>
+    </section>
+  </div>
+
+  <section aria-labelledby="board-title">
+    <div class="board-head">
+      <div><h2 id="board-title">Your board</h2><p class="muted" id="count" style="margin:0"></p></div>
+      <button class="btn ghost small" id="clear-all" type="button">Clear board</button>
+    </div>
+    <div id="board"></div>
+  </section>
+</div>
+
+<dialog id="edit-dialog" aria-labelledby="edit-title">
+  <h2 id="edit-title" style="font-size:1.4rem">Edit ingredient</h2>
+  <div id="edit-message" class="message"></div>
+  <form id="edit-form">
+    <div class="field"><label for="edit-name">Name</label><input id="edit-name" name="name" required maxlength="60"></div>
+    <div class="form-row">
+      <div class="field"><label for="edit-category">Category</label>
+        <select id="edit-category" name="category"><option>Proteins</option><option>Produce</option><option>Dairy</option><option>Pantry</option><option>Spices</option></select></div>
+      <div class="field"><label for="edit-qty">Quantity</label><input id="edit-qty" name="quantity" type="number" min="0.01" step="any" required></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label for="edit-unit">Unit</label><input id="edit-unit" name="unit" maxlength="20"></div>
+      <div class="field"><label for="edit-exp">Expires on</label><input id="edit-exp" name="expires_on" type="date"></div>
+    </div>
+    <div class="field"><label for="edit-notes">Notes</label><input id="edit-notes" name="notes" maxlength="200"></div>
+    <div class="actions">
+      <button class="btn ghost" id="edit-cancel" type="button">Cancel</button>
+      <button class="btn" type="submit">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/common.js"></script>
+<script src="/js/pantry.js"></script>
+
+</body>
+</html>

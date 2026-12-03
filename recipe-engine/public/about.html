@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the project | Pantry Pilot</title>
+<meta name="description" content="Why Pantry Pilot exists and what it is built with.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="about">
+<header id="site-header"></header>
+<main>
+
+<section class="page-head wrap">
+  <h1>About the project</h1>
+  <p>Pantry Pilot is a course project by John Dang: a web-based culinary engine that bridges "what is in my kitchen" and "what fits my fitness, dietary goals, and the food I grew up with."</p>
+</section>
+
+<section class="wrap split" style="padding-bottom:3rem">
+  <div>
+    <h2>What I wanted to learn</h2>
+    <div class="panel plain">
+      <h3>Multi-tier architecture</h3>
+      <p>Connecting a Node.js and Express API gateway to backend logic that does the heavy lifting, such as set matching and macronutrient totals.</p>
+      <h3>Multimodal data pipelines</h3>
+      <p>Normalizing three input streams, photo, text search, and category selection, into one clean list of ingredients.</p>
+      <h3>Responsive UI, no frameworks</h3>
+      <p>Designing dynamic, mobile-friendly interfaces with plain HTML, CSS, and JavaScript.</p>
+    </div>
+  </div>
+  <div>
+    <h2>How this version is built</h2>
+    <div class="stack-tiers" aria-label="Architecture tiers">
+      <div class="tier"><strong>Browser</strong>HTML, CSS, and vanilla JavaScript</div>
+      <div class="tier"><strong>Express API gateway (Node.js)</strong>Routes, sessions, validation, photo uploads</div>
+      <div class="tier"><strong>Java matching service</strong>Set matching, ranking, and macronutrient totals over REST</div>
+      <div class="tier"><strong>SQLite + vision AI</strong>Users, pantry, 39 recipes, and photo ingredient detection</div>
+    </div>
+    <p style="margin-top:1rem" class="muted">Express starts the Java service automatically. If Java is not installed, a built-in Node version of the same algorithm takes over.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <h2>Why it is exciting</h2>
+    <div class="grid three">
+      <div class="panel"><h3>Personal connection</h3><p>It combines a passion for cooking, fitness, and nutrition with the cuisines people grew up eating, so the tool feels like theirs.</p></div>
+      <div class="panel"><h3>Real-world utility</h3><p>Snap a photo, type an item, or click through categories, whichever is fastest for you.</p></div>
+      <div class="panel"><h3>Technical satisfaction</h3><p>A full-stack challenge where several UI patterns, REST APIs, and matching algorithms have to work together.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/common.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile | Pantry Pilot</title>
+<meta name="description" content="Update your name and dietary goals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="profile">
+<header id="site-header"></header>
+<main>
+
+<section class="page-head narrow" style="padding-bottom:1rem">
+  <h1>Your profile</h1>
+  <p>Signed in as <strong id="email"></strong></p>
+</section>
+<div class="narrow">
+  <section class="panel">
+    <h2 style="font-size:1.3rem">Goals and background</h2>
+    <div id="profile-message" class="message"></div>
+    <form id="profile-form">
+      <div class="field"><label for="p-name">Name</label><input id="p-name" name="name" required minlength="2" maxlength="60"></div>
+      <div class="field"><label for="p-goal">Dietary goal</label>
+        <select id="p-goal" name="goal">
+          <option value="balanced">Balanced</option><option value="high-protein">High protein</option><option value="low-carb">Low carb</option>
+          <option value="weight-loss">Weight loss</option><option value="muscle-gain">Muscle gain</option>
+        </select></div>
+      <div class="field"><label for="p-cal">Daily calorie target</label><input id="p-cal" name="calorie_target" type="number" min="800" max="6000" step="50" required><div class="hint">Between 800 and 6000.</div></div>
+      <fieldset>
+        <legend>Cuisines that feel like home</legend>
+        <p class="note">These recipes are marked "From your heritage", ranked first when matches tie, and their staples appear on your pantry shelf.</p>
+        <div class="choices" id="cuisine-choices"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Dietary needs</legend>
+        <p class="note">Recipes that do not fit are hidden on the Recipes page.</p>
+        <div class="choices" id="avoid-choices"></div>
+      </fieldset>
+      <div class="field"><label for="p-story">Your food story</label><input id="p-story" name="story" maxlength="240" placeholder="e.g. Sunday dinners at my grandmother's table"><div class="hint">Shown only to you.</div></div>
+      <button class="btn" type="submit">Save profile</button>
+    </form>
+  </section>
+  <section class="panel danger-zone">
+    <h2 style="font-size:1.3rem">Delete account</h2>
+    <p class="muted">This removes your account and your whole pantry board.</p>
+    <div id="delete-message" class="message"></div>
+    <form id="delete-form">
+      <div class="field"><label for="d-pass">Confirm your password</label><input id="d-pass" name="password" type="password" required autocomplete="current-password"></div>
+      <button class="btn danger" type="submit">Delete my account</button>
+    </form>
+  </section>
+</div>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/common.js"></script>
+<script src="/js/profile.js"></script>
+
+</body>
+</html>

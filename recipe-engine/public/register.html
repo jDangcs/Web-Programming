@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up | Pantry Pilot</title>
+<meta name="description" content="Create a Pantry Pilot account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="register">
+<header id="site-header"></header>
+<main>
+
+<div class="auth-card wide">
+  <h1 style="font-size:2rem">Create your account</h1>
+  <p class="muted">Free, and it takes under a minute.</p>
+  <div id="form-message" class="message"></div>
+  <form id="auth-form" data-mode="register" novalidate>
+    <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60"></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="8"><div class="hint">At least 8 characters.</div></div>
+
+    <fieldset>
+      <legend>Which cuisines feel like home? <span class="muted">(optional)</span></legend>
+      <p class="note">Pick the foods you grew up with or cook for family. We highlight those recipes, rank them first when matches tie, and stock your pantry shelf with their staples. You can change this any time.</p>
+      <div class="choices" id="cuisine-choices"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Any dietary needs? <span class="muted">(optional)</span></legend>
+      <p class="note">Recipes that do not fit are hidden by default.</p>
+      <div class="choices" id="avoid-choices"></div>
+    </fieldset>
+    <div class="field"><label for="story">Your food story <span class="muted">(optional)</span></label>
+      <input id="story" name="story" type="text" maxlength="240" placeholder="e.g. Sunday dinners at my grandmother's table">
+      <div class="hint">Shown only to you, on your recipes page.</div></div>
+    <button class="btn" type="submit">Create account</button>
+  </form>
+  <p class="alt-link">Already have an account? <a href="/login">Log in</a></p>
+</div>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/common.js"></script>
+<script src="/js/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes | Pantry Pilot</title>
+<meta name="description" content="Recipes ranked by how much of each you already have.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="recipes">
+<header id="site-header"></header>
+<main>
+
+<section class="page-head wrap">
+  <h1>Recipes for your pantry</h1>
+  <p id="welcome" style="font-weight:600;color:var(--pine)"></p>
+  <blockquote class="story" id="story" hidden></blockquote>
+  <p id="summary" aria-live="polite" style="margin-top:1rem">Loading your matches.</p>
+  <p id="empty-cta" hidden><a class="btn" href="/pantry">Add ingredients</a></p>
+</section>
+<div class="wrap">
+  <div class="filters">
+    <div class="field"><label for="max-time">Time available</label>
+      <select id="max-time"><option value="">Any time</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select></div>
+    <div class="field"><label for="cuisine">Cuisine</label><select id="cuisine"></select></div>
+    <div class="field"><label for="servings">Servings</label>
+      <select id="servings"><option value="">Recipe default</option><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></div>
+  </div>
+  <p class="notes" id="notes" aria-live="polite"></p>
+  <div class="recipe-grid" id="recipe-grid"></div>
+</div>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/common.js"></script>
+<script src="/js/recipes.js"></script>
+
+</body>
+</html>

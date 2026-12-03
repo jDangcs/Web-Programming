@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Pantry Pilot</title>
+<meta name="description" content="Log in to Pantry Pilot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="login">
+<header id="site-header"></header>
+<main>
+
+<div class="auth-card">
+  <h1 style="font-size:2rem">Log in</h1>
+  <p class="muted">Welcome back. Your pantry board is waiting.</p>
+  <div id="form-message" class="message"></div>
+  <form id="auth-form" data-mode="login" novalidate>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+  <p class="alt-link">New here? <a href="/register">Create an account</a></p>
+</div>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/common.js"></script>
+<script src="/js/auth.js"></script>
+
+</body>
+</html>
